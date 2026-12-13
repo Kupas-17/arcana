@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcana">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Arcana</title>
+<style>
+:root{
+  --bg:#0b0a18;--bg2:#100e22;--panel:#141230;--panel2:#1a1739;--line:rgba(212,176,106,.12);--line2:rgba(239,232,218,.12);
+  --text:#efe8da;--muted:#9a93ad;--faint:#625c78;
+  --gold:#d4b06a;--gold2:#ecd29b;--goldbg:rgba(212,176,106,.09);--violet:#8f7fe0;
+  --danger:#e07b7b;--warn:#dcae5c;--good:#9cc39a;
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+  background:
+    radial-gradient(900px 520px at 50% -160px,rgba(143,127,224,.16),transparent 70%),
+    radial-gradient(700px 500px at 110% 110%,rgba(212,176,106,.07),transparent 70%),
+    var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 72%,#ecd29b88 50%,transparent 51%),radial-gradient(1px 1px at 88% 64%,#fff5 50%,transparent 51%),
+    radial-gradient(1px 1px at 55% 40%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 88%,#fff5 50%,transparent 51%),
+    radial-gradient(1px 1px at 66% 90%,#ecd29b66 50%,transparent 51%),radial-gradient(1px 1px at 92% 34%,#fff4 50%,transparent 51%),
+    radial-gradient(1px 1px at 22% 46%,#fff3 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 8%,#ecd29b77 50%,transparent 51%)}
+.screen{position:relative;z-index:1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.sigil{fill:none;stroke:currentColor;stroke-width:1.1}
+svg.sigil .star{fill:currentColor;stroke:none}
+
+/* ---- kart (tarot) ekranları ---- */
+.screen.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 18px 28px}
+.card{position:relative;width:100%;max-width:400px;padding:40px 28px 30px;border-radius:24px;text-align:center;
+  background:linear-gradient(180deg,rgba(26,23,57,.92),rgba(16,14,34,.94));border:1px solid rgba(212,176,106,.38);
+  box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,176,106,.14);border-radius:17px;pointer-events:none}
+.card .corner{position:absolute;color:var(--gold);font-size:11px;opacity:.7;line-height:1}
+.corner.tl{top:15px;left:17px}.corner.tr{top:15px;right:17px}.corner.bl{bottom:15px;left:17px}.corner.br{bottom:15px;right:17px}
+.emblem{width:84px;height:84px;margin:0 auto 18px;color:var(--gold)}
+.emblem svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(212,176,106,.25))}
+.wordmark{font:500 30px/1 var(--serif);letter-spacing:.42em;margin:0 0 0 .42em;text-transform:uppercase;color:var(--gold2)}
+.tagline{font:italic 400 17px/1.4 var(--serif);color:var(--muted);margin:12px 0 0}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;margin:22px 0 4px;opacity:.85}
+.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,176,106,.45),transparent)}
+.card form,.card .left{text-align:left}
+.card h2{font:500 26px/1.2 var(--serif);margin:0;color:var(--gold2)}
+.card .lead{color:var(--muted);font-size:14px;margin:10px 0 0;line-height:1.55}
+label{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+input,select,textarea{width:100%;background:rgba(8,7,20,.55);border:1px solid var(--line2);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:rgba(212,176,106,.65);box-shadow:0 0 0 3px rgba(212,176,106,.10)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:#15132d}
+textarea{resize:vertical;min-height:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:10px 18px;white-space:nowrap;transition:.15s;font-size:14px}
+.btn:hover{border-color:rgba(212,176,106,.4);background:rgba(212,176,106,.05)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:transparent;color:#1a1428;font-weight:600;letter-spacing:.3px;box-shadow:0 6px 22px rgba(212,176,106,.18)}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.gold:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.danger{color:var(--danger);border-color:rgba(224,123,123,.35)}
+.btn.block{width:100%;margin-top:26px;padding:14px}
+.btn.sm{padding:7px 13px;font-size:13px}
+.err{color:var(--danger);font-size:13px;min-height:19px;margin-top:12px}
+.ok{color:var(--good)}
+.fine{font-size:12.5px;color:var(--muted);margin-top:22px;line-height:1.65;text-align:center}
+.linkbtn{background:none;border:none;color:var(--gold);padding:0;font-size:inherit;border-bottom:1px solid rgba(212,176,106,.35)}
+.pwrow{display:flex;gap:8px;align-items:stretch}
+.pwrow input{flex:1;min-width:0}
+.sq{width:48px;flex:none;border:1px solid var(--line2);background:rgba(8,7,20,.55);border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.sq:hover{color:var(--gold)}
+.meter{display:flex;gap:5px;margin-top:10px}
+.meter i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.08);transition:background .25s}
+.meterlbl{font-size:12px;color:var(--muted);margin-top:6px;min-height:18px}
+.hint{font-size:12.5px;color:var(--faint);margin-top:7px;line-height:1.5}
+
+/* kurtarma anahtarı */
+.keybox{margin:22px 0 6px;padding:18px 14px;border-radius:14px;border:1px dashed rgba(212,176,106,.5);background:rgba(212,176,106,.06);
+  font:500 16.5px/1.9 var(--mono);letter-spacing:1.5px;color:var(--gold2);word-spacing:4px;user-select:all;-webkit-user-select:all}
+.keyacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.keyacts .btn{min-width:0;white-space:normal;padding:10px 12px;font-size:13.5px}
+.keyacts .btn.gold{grid-column:1/-1;font-size:14px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;text-transform:none;letter-spacing:0;color:var(--text);font-size:14px;cursor:pointer;line-height:1.45}
+.check input{display:none}
+.check .box{width:22px;height:22px;flex:none;border-radius:7px;border:1px solid rgba(212,176,106,.5);display:grid;place-items:center;color:transparent;margin-top:-1px;transition:.15s}
+.check input:checked+.box{background:var(--gold);border-color:var(--gold);color:#1a1428}
+.check .box svg.i{width:14px;height:14px;stroke-width:2.4}
+.steps{display:flex;gap:6px;justify-content:center;margin:16px 0 0}
+.steps i{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.12)}
+.steps i.on{background:var(--gold)}
+
+/* ---- üst bar ---- */
+header{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top);background:rgba(11,10,24,.8);backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--gold)}
+.brand svg.sigil{width:34px;height:34px}
+.brand h1{font:500 20px/1 var(--serif);letter-spacing:.38em;text-transform:uppercase;margin:0;color:var(--gold2);white-space:nowrap}
+.tools{display:flex;gap:2px;align-items:center}
+.ib{width:40px;height:40px;border-radius:50%;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;transition:.15s}
+.ib:hover{color:var(--gold2);background:rgba(212,176,106,.07)}
+.tools .btn{margin-left:8px}
+.searchwrap{max-width:760px;margin:0 auto;padding:12px 20px 14px;position:relative}
+.searchwrap svg.i{position:absolute;left:36px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.searchwrap input{padding-left:46px;border-radius:999px;background:rgba(255,255,255,.03);border-color:var(--line)}
+
+main{max-width:760px;margin:0 auto;padding:24px 20px 80px}
+.summary{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:18px;color:var(--muted);font-size:13.5px}
+.summary .total{font:500 30px/1 var(--serif);color:var(--gold2);margin-right:3px}
+.summary button{background:none;border:none;padding:0;color:var(--muted);font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.summary button .dot{width:7px;height:7px;border-radius:50%}
+.summary button b{color:var(--text);font-weight:600}
+.summary button.on{color:var(--text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;padding:10px 0 12px;color:var(--muted);font-size:13.5px;white-space:nowrap;position:relative}
+.tab sup{color:var(--faint);font-size:10.5px;margin-left:3px}
+.tab.on{color:var(--gold2)}
+.tab.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);border-radius:2px;box-shadow:0 0 10px rgba(212,176,106,.6)}
+
+/* ---- liste ---- */
+.list{background:linear-gradient(180deg,rgba(26,23,57,.75),rgba(18,16,40,.75));border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.item+.item{border-top:1px solid var(--line)}
+.ihead{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;cursor:pointer;transition:background .15s}
+.ihead:hover{background:rgba(212,176,106,.03)}
+.mono{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font:500 21px/1 var(--serif);color:var(--gold2);position:relative;
+  background:radial-gradient(circle at 50% 35%,#24204a,#141230);border:1px solid rgba(212,176,106,.35)}
+.mono:after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(212,176,106,.12)}
+.meta{flex:1;min-width:0}
+.ititle{font-weight:550;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flag{width:7px;height:7px;border-radius:50%;flex:none}
+.chev{color:var(--faint);transition:transform .2s;display:grid}
+.item.open .chev{transform:rotate(90deg);color:var(--gold)}
+.item.open{background:rgba(212,176,106,.025)}
+.detail{display:none;padding:0 16px 18px 74px}
+.item.open .detail{display:block}
+.drow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.drow:first-child{border-top:none}
+.dk{width:86px;flex:none;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--faint)}
+.dv{flex:1;min-width:0;font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.dv.pw{letter-spacing:1px}
+.mini{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;flex:none}
+.mini:hover{color:var(--gold2);background:var(--goldbg)}
+.mini svg.i{width:16px;height:16px}
+.warnline{font-size:12.5px;padding:8px 0 2px}
+.notetxt{color:var(--muted);font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)}
+.dactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:56px 20px}
+.empty .emblem{width:64px;height:64px;margin-bottom:6px;opacity:.85}
+.empty h3{font:500 24px var(--serif);color:var(--gold2);margin:10px 0 6px}
+.fab{display:none}
+.install{display:flex;gap:12px;align-items:center;border:1px solid rgba(212,176,106,.3);background:var(--goldbg);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:13.5px}
+.install span{flex:1}
+
+/* ---- pencereler ---- */
+dialog{background:linear-gradient(180deg,#1a1739,#121029);color:var(--text);border:1px solid rgba(212,176,106,.25);border-radius:22px;padding:0;width:min(500px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+dialog::backdrop{background:rgba(5,4,14,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.dlg{padding:26px 24px 24px}
+.dlg h3{font:500 26px/1.15 var(--serif);margin:0 0 4px;color:var(--gold2)}
+.dlg .sub{color:var(--muted);font-size:13.5px;margin:0}
+.grip{display:none}
+.dlgfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.genout{font-family:var(--mono);font-size:18px;letter-spacing:.5px;text-align:center;background:rgba(8,7,20,.55);border:1px solid rgba(212,176,106,.3);border-radius:14px;padding:18px 14px;overflow-wrap:anywhere;margin-top:18px;color:var(--gold2)}
+.range{display:flex;align-items:center;gap:14px;margin-top:6px}
+.range b{font:500 26px var(--serif);min-width:30px;text-align:right;color:var(--gold2)}
+input[type=range]{padding:0;border:none;background:none;accent-color:var(--gold);height:28px;box-shadow:none}
+.opts{margin-top:8px;border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;margin:0;text-transform:none;letter-spacing:0;color:var(--text);cursor:pointer}
+.opt input{display:none}
+.sw{width:40px;height:24px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:.2s;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#d9d3e6;transition:.2s}
+.opt input:checked+.sw{background:var(--gold)}
+.opt input:checked+.sw:after{left:19px;background:#1a1428}
+.sect{padding:18px 0;border-top:1px solid var(--line)}
+.sect:first-of-type{border-top:none}
+.sect h4{font:500 20px var(--serif);margin:0 0 4px;color:var(--text)}
+.sect p{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.55}
+.sect input,.sect select{margin-top:8px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#1d1a3d;border:1px solid rgba(212,176,106,.35);color:var(--text);
+  padding:11px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:100;font-size:13.5px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  html,body{font-size:16px}
+  input,select,textarea{font-size:16px}
+  .card{padding:36px 22px 26px}
+  .wordmark{font-size:27px}
+  .bar{padding:12px 14px 0}
+  .brand h1{font-size:18px}
+  .brand svg.sigil{width:30px;height:30px}
+  .tools .btn{display:none}
+  .searchwrap{padding:10px 14px 12px}
+  .searchwrap svg.i{left:30px}
+  main{padding:18px 14px calc(110px + env(safe-area-inset-bottom))}
+  .detail{padding:0 14px 16px 14px}
+  .dk{width:74px}
+  .row2{grid-template-columns:1fr}
+  .fab{display:grid;place-items:center;position:fixed;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:none;z-index:10;
+       background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1428;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 6px rgba(11,10,24,.6),0 0 26px rgba(212,176,106,.25)}
+  .fab svg.i{width:24px;height:24px;stroke-width:2}
+  #toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;border-bottom:none;max-height:92vh;padding-bottom:env(safe-area-inset-bottom)}
+  dialog[open]{animation:sheet .26s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .grip{display:block;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);margin:10px auto 0}
+  .dlg{padding:18px 20px 22px}
+  .dlgfoot .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sigil" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22.5"/>
+    <circle cx="24" cy="24" r="19.5" stroke-opacity=".45"/>
+    <polygon class="star" points="24.00,8.00 25.61,20.12 31.07,16.93 27.88,22.39 40.00,24.00 27.88,25.61 31.07,31.07 25.61,27.88 24.00,40.00 22.39,27.88 16.93,31.07 20.12,25.61 8.00,24.00 20.12,22.39 16.93,16.93 22.39,20.12"/>
+    <circle cx="24" cy="24" r="2.2" fill="#0b0a18" stroke="none"/>
+    <circle cx="24" cy="2.6" r=".9" class="star"/><circle cx="24" cy="45.4" r=".9" class="star"/>
+    <circle cx="2.6" cy="24" r=".9" class="star"/><circle cx="45.4" cy="24" r=".9" class="star"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-eyeoff" viewBox="0 0 24 24"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="ic-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="ic-dice" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="ic-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+</svg>
+
+<!-- Hata -->
+<section id="fatal" class="screen center hidden"><div class="card">
+  <div class="emblem"><svg class="sigil"><use href="#sigil"/></svg></div>
+  <div class="wordmark">Arcana</div><p class="lead" id="fatalMsg"></p>
+</div></section>
+
+<!-- İlk kurulum -->
+<section id="setup" class="screen center hidden"><div class="card">
+  <span class="corner tl">✦</span><span class="corner tr">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span>
+  <div class="emblem"><svg class="sigil"><use href="#sigil"/></svg></div>
+  <div class="wordmark">Arcana</div>
+  <p class="tagline">Tek anahtar, tüm kapılar.</p>
+  <div class="steps"><i class="on"></i><i></i></div>
+  <form id="setupForm" autocomplete="off">
+    <label for="sEmail">E-posta adresin</label>
+    <input id="sEmail" type="email" inputmode="email" autocapitalize="off" required placeholder="ornek@gmail.com">
+    <div class="hint">Kurtarma anahtarın bu adrese gönderilecek. Başka hiçbir yere iletilmez.</div>
+    <label for="sp1">Ana parola</label>
+    <input id="sp1" type="password" autocomplete="new-password" required>
+    <div class="meter" id="spMeter"><i></i><i></i><i></i><i></i></div>
+    <div class="meterlbl" id="spLbl"></div>
+    <label for="sp2" style="margin-top:8px">Ana parola, tekrar</label>
+    <input id="sp2" type="password" autocomplete="new-password" required>
+    <div class="err" id="setupErr"></div>
+    <button class="btn gold block" type="submit" id="setupBtn">Devam et</button>
+  </form>
+  <p class="fine">Yedeğin var mı? <button class="linkbtn" id="setupRestore" type="button">Yedekten geri yükle</button></p>
+</div></section>
+
+<!-- Kurtarma anahtarı -->
+<section id="keyScreen" class="screen center hidden"><div class="card">
+  <span class="corner tl">✦</span><span class="corner tr">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span>
+  <div class="emblem" style="width:64px;height:64px"><svg class="sigil"><use href="#sigil"/></svg></div>
+  <h2 id="keyTitle">Kurtarma anahtarın</h2>
+  <p class="lead" id="keyLead">Ana parolanı unutursan kasanı yalnızca bu anahtar açabilir. Kendine e-postayla gönder ve güvenli bir yerde sakla.</p>
+  <div class="steps" id="keySteps"><i class="on"></i><i class="on"></i></div>
+  <div class="keybox" id="keyCode"></div>
+  <div class="left">
+    <label for="keyEmail">Gönderilecek e-posta</label>
+    <input id="keyEmail" type="email" inputmode="email" autocapitalize="off" placeholder="ornek@gmail.com">
+    <div class="keyacts">
+      <button class="btn gold" type="button" id="keySend"><svg class="i"><use href="#ic-mail"/></svg>E-postama gönder</button>
+      <button class="btn" type="button" id="keyCopy"><svg class="i"><use href="#ic-copy"/></svg>Kopyala</button>
+      <button class="btn" type="button" id="keyDl"><svg class="i"><use href="#ic-down"/></svg>Dosya olarak kaydet</button>
+    </div>
+    <div class="hint">“E-postama gönder” e-posta uygulamanı hazır bir mesajla açar; göndermek için sadece Gönder’e bas.</div>
+    <label class="check"><input type="checkbox" id="keyAck"><span class="box"><svg class="i"><use href="#ic-check"/></svg></span>
+      <span>Kurtarma anahtarımı güvenli bir yere kaydettim.</span></label>
+  </div>
+  <button class="btn gold block" type="button" id="keyDone" disabled>Kasama geç</button>
+</div></section>
+
+<!-- Giriş -->
+<section id="login" class="screen center hidden"><div class="card">
+  <span class="corner tl">✦</span><span class="corner tr">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span>
+  <div class="emblem"><svg class="sigil"><use href="#sigil"/></svg></div>
+  <div class="wordmark">Arcana</div>
+  <p class="tagline" id="loginHint">Kasan kilitli.</p>
+  <div class="orn">✦</div>
+  <form id="loginForm" autocomplete="off">
+    <label for="lp">Ana parola</label>
+    <input id="lp" type="password" autocomplete="current-password" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn gold block" type="submit" id="loginBtn" style="margin-top:6px">Kilidi aç</button>
+  </form>
+  <p class="fine"><button class="linkbtn" id="forgotBtn" type="button">Ana parolamı unuttum</button></p>
+</div></section>
+
+<!-- Parolamı unuttum -->
+<section id="recover" class="screen center hidden"><div class="card">
+  <span class="corner tl">✦</span><span class="corner tr">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span>
+  <div class="emblem" style="width:64px;height:64px"><svg class="sigil"><use href="#sigil"/></svg></div>
+  <h2>Kasanı kurtar</h2>
+  <form id="recForm1" autocomplete="off">
+    <p class="lead" id="recLead">Kurulumda e-postana gönderilen kurtarma anahtarını gir.</p>
+    <label for="recCode">Kurtarma anahtarı</label>
+    <input id="recCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-…" style="font-family:var(--mono);letter-spacing:1px">
+    <div class="hint">E-postanda “Arcana kurtarma anahtarın” başlıklı mesajı ara.</div>
+    <div class="err" id="recErr"></div>
+    <button class="btn gold block" type="submit" id="recBtn">Anahtarı doğrula</button>
+  </form>
+  <form id="recForm2" class="hidden" autocomplete="off">
+    <p class="lead"><span class="ok">Anahtar doğrulandı.</span> Şimdi yeni bir ana parola belirle.</p>
+    <label for="rp1">Yeni ana parola</label>
+    <input id="rp1" type="password" autocomplete="new-password" required>
+    <div class="meter" id="rpMeter"><i></i><i></i><i></i><i></i></div>
+    <div class="meterlbl" id="rpLbl"></div>
+    <label for="rp2" style="margin-top:8px">Tekrar</label>
+    <input id="rp2" type="password" autocomplete="new-password" required>
+    <div class="err" id="rec2Err"></div>
+    <button class="btn gold block" type="submit">Yeni parolayı kaydet</button>
+  </form>
+  <p class="fine"><button class="linkbtn" id="recBack" type="button">Girişe dön</button></p>
+</div></section>
+
+<!-- Kasa -->
+<section id="vault" class="screen hidden">
+  <header>
+    <div class="bar">
+      <div class="brand"><svg class="sigil"><use href="#sigil"/></svg><h1>Arcana</h1></div>
+      <div class="tools">
+        <button class="ib" id="genBtn" title="Parola üret" aria-label="Parola üret"><svg class="i"><use href="#ic-key"/></svg></button>
+        <button class="ib" id="setBtn" title="Ayarlar" aria-label="Ayarlar"><svg class="i"><use href="#ic-gear"/></svg></button>
+        <button class="ib" id="lockBtn" title="Kilitle" aria-label="Kilitle"><svg class="i"><use href="#ic-lock"/></svg></button>
+        <button class="btn gold sm" id="addBtn"><svg class="i"><use href="#ic-plus"/></svg>Yeni kayıt</button>
+      </div>
+    </div>
+    <div class="searchwrap"><svg class="i"><use href="#ic-search"/></svg><input id="search" type="search" placeholder="Hesap, kullanıcı adı veya not ara"></div>
+  </header>
+  <main>
+    <div class="install hidden" id="installBar"><span id="installTxt"></span><button class="btn gold sm" id="installBtn" type="button">Yükle</button><button class="ib" id="installX" type="button" aria-label="Kapat" style="width:32px;height:32px">✕</button></div>
+    <div class="summary" id="summary"></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </main>
+  <button class="fab" id="fab" type="button" aria-label="Yeni kayıt"><svg class="i"><use href="#ic-plus"/></svg></button>
+</section>
+
+<!-- Kayıt -->
+<dialog id="entryDlg"><div class="grip"></div><form class="dlg" id="entryForm" autocomplete="off">
+  <h3 id="entryTitle">Yeni kayıt</h3>
+  <p class="sub">Bilgiler yalnızca bu cihazda, şifreli saklanır.</p>
+  <div class="row2">
+    <div><label for="fTitle">Hesap adı</label><input id="fTitle" required maxlength="120" placeholder="Instagram"></div>
+    <div><label for="fCat">Kategori</label><select id="fCat"></select></div>
+  </div>
+  <label for="fUrl">Adres</label>
+  <input id="fUrl" placeholder="instagram.com" maxlength="500" inputmode="url" autocapitalize="off">
+  <label for="fUser">Kullanıcı adı · e-posta · telefon</label>
+  <input id="fUser" maxlength="300" autocomplete="off" autocapitalize="off">
+  <label for="fPass">Parola</label>
+  <div class="pwrow">
+    <input id="fPass" type="password" maxlength="500" autocomplete="new-password">
+    <button class="sq" type="button" id="fShow" aria-label="Göster"><svg class="i"><use href="#ic-eye"/></svg></button>
+    <button class="sq" type="button" id="fGen" aria-label="Parola üret"><svg class="i"><use href="#ic-key"/></svg></button>
+  </div>
+  <div class="meter" id="fMeter"><i></i><i></i><i></i><i></i></div>
+  <div class="meterlbl" id="fLbl"></div>
+  <label for="fNote">Not</label>
+  <textarea id="fNote" maxlength="3000" placeholder="Güvenlik sorusu, 2FA yedek kodlarının yeri…"></textarea>
+  <div class="dlgfoot">
+    <button class="btn" type="button" data-close>Vazgeç</button>
+    <button class="btn gold" type="submit">Kaydet</button>
+  </div>
+</form></dialog>
+
+<!-- Üretici -->
+<dialog id="genDlg"><div class="grip"></div><div class="dlg">
+  <h3>Parola üret</h3>
+  <p class="sub">Rastgele ve tahmin edilemez.</p>
+  <div class="genout" id="gOut"></div>
+  <label>Uzunluk</label>
+  <div class="range"><input id="gLen" type="range" min="8" max="64" value="20"><b id="gLenV">20</b></div>
+  <div class="opts">
+    <label class="opt">Küçük harf <input type="checkbox" id="gLow" checked><span class="sw"></span></label>
+    <label class="opt">Büyük harf <input type="checkbox" id="gUp" checked><span class="sw"></span></label>
+    <label class="opt">Rakam <input type="checkbox" id="gNum" checked><span class="sw"></span></label>
+    <label class="opt">Sembol <input type="checkbox" id="gSym" checked><span class="sw"></span></label>
+    <label class="opt">Benzer karakterleri çıkar (l 1 O 0) <input type="checkbox" id="gAmb"><span class="sw"></span></label>
+  </div>
+  <div class="dlgfoot">
+    <button class="btn" type="button" id="gNew"><svg class="i"><use href="#ic-dice"/></svg>Yenile</button>
+    <button class="btn" type="button" id="gCopy"><svg class="i"><use href="#ic-copy"/></svg>Kopyala</button>
+    <button class="btn gold hidden" type="button" id="gUse">Kullan</button>
+    <button class="btn" type="button" data-close id="gClose">Kapat</button>
+  </div>
+</div></dialog>
+
+<!-- Ayarlar -->
+<dialog id="setDlg"><div class="grip"></div><div class="dlg">
+  <h3>Ayarlar</h3>
+  <p class="sub" style="margin-bottom:8px">Kurtarma, yedek ve güvenlik.</p>
+  <div class="sect">
+    <h4>E-posta ve kurtarma</h4>
+    <p>Ana parolanı unutursan kasanı kurtarma anahtarınla açabilirsin.</p>
+    <input id="setEmail" type="email" inputmode="email" autocapitalize="off" placeholder="ornek@gmail.com">
+    <div class="btnrow">
+      <button class="btn sm" id="saveEmail" type="button">E-postayı kaydet</button>
+      <button class="btn gold sm" id="showKeyBtn" type="button"><svg class="i"><use href="#ic-mail"/></svg>Anahtarı göster / gönder</button>
+      <button class="btn sm" id="newKeyBtn" type="button">Yeni anahtar oluştur</button>
+    </div>
+  </div>
+  <div class="sect">
+    <h4>Yedek al</h4>
+    <p>Şifreli bir yedek dosyası oluşturur. Ana parolan ya da kurtarma anahtarınla açılır.</p>
+    <button class="btn gold sm" id="exportBtn" type="button">Şifreli yedek oluştur</button>
+  </div>
+  <div class="sect">
+    <h4>Yedekten içe aktar</h4>
+    <p>Başka bir cihazdan aldığın yedeği bu kasayla birleştirir.</p>
+    <button class="btn sm" id="importBtn" type="button">Yedek dosyası seç</button>
+  </div>
+  <div class="sect">
+    <h4>Ana parolayı değiştir</h4>
+    <form id="cpForm" autocomplete="off">
+      <input id="cpOld" type="password" placeholder="Mevcut ana parola" required>
+      <input id="cpNew" type="password" placeholder="Yeni ana parola (en az 8 karakter)" required>
+      <input id="cpNew2" type="password" placeholder="Yeni ana parola, tekrar" required>
+      <div class="err" id="cpErr"></div>
+      <button class="btn sm" type="submit">Değiştir</button>
+    </form>
+  </div>
+  <div class="sect">
+    <h4>Otomatik kilit</h4>
+    <select id="autoLock">
+      <option value="1">1 dakika hareketsizlikte</option>
+      <option value="5">5 dakika hareketsizlikte</option>
+      <option value="15">15 dakika hareketsizlikte</option>
+      <option value="0">Kapalı</option>
+    </select>
+  </div>
+  <div class="sect">
+    <h4 style="color:var(--danger)">Kasayı sil</h4>
+    <p>Bu cihazdaki tüm kayıtları kalıcı olarak siler.</p>
+    <button class="btn danger sm" id="wipeBtn" type="button">Tüm kasayı sil</button>
+  </div>
+  <div class="dlgfoot"><button class="btn" type="button" data-close>Kapat</button></div>
+</div></dialog>
+
+<!-- Yedek parolası -->
+<dialog id="impDlg"><div class="grip"></div><form class="dlg" id="impForm" autocomplete="off">
+  <h3>Yedeği aç</h3>
+  <p class="sub" id="impInfo">Yedeğin ana parolasını ya da kurtarma anahtarını gir.</p>
+  <label for="impPw">Ana parola veya kurtarma anahtarı</label>
+  <input id="impPw" type="password" required>
+  <div class="err" id="impErr"></div>
+  <div class="dlgfoot">
+    <button class="btn" type="button" data-close>Vazgeç</button>
+    <button class="btn gold" type="submit">Aç</button>
+  </div>
+</form></dialog>
+
+<input type="file" id="fileIn" accept=".json,application/json" class="hidden">
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const enc = new TextEncoder(), dec = new TextDecoder();
+const STORE = 'sifreKasasi.v1';   // önceki sürümlerle uyumlu kalsın diye anahtar adı aynı
+const PREF = 'sifreKasasi.prefs';
+const ITER = 600000, REC_ITER = 200000;
+const CATS = ['Sosyal medya','E-posta','Web sitesi','Uygulama','Oyun','Alışveriş','Banka/Finans','İş/Okul','Diğer'];
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+let dek = null, dekKey = null, meta = null, vault = null;
+let activeCat = 'Tümü', issue = null, editingId = null, genTarget = null, pendingImport = null, importMode = 'merge';
+let openId = null, keyMode = 'first', recovered = null;
+const revealed = new Set();
+
+/* ---------- yardımcılar ---------- */
+function toB64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);}
+function fromB64(s){const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+const rand = n => crypto.getRandomValues(new Uint8Array(n));
+function uid(){return Array.from(rand(16),x=>x.toString(16).padStart(2,'0')).join('');}
+function el(tag, cls, text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function icon(name){const NS='http://www.w3.org/2000/svg';const s=document.createElementNS(NS,'svg');s.setAttribute('class','i');const u=document.createElementNS(NS,'use');u.setAttribute('href','#ic-'+name);s.append(u);return s;}
+function sigil(){const NS='http://www.w3.org/2000/svg';const s=document.createElementNS(NS,'svg');s.setAttribute('class','sigil');const u=document.createElementNS(NS,'use');u.setAttribute('href','#sigil');s.append(u);return s;}
+function show(id){['fatal','setup','keyScreen','login','recover','vault'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);}
+function prefs(){try{return JSON.parse(localStorage.getItem(PREF))||{};}catch(e){return {};}}
+function setPref(k,v){const p=prefs();p[k]=v;try{localStorage.setItem(PREF,JSON.stringify(p));}catch(e){}}
+function maskEmail(e){ if(!e||!e.includes('@')) return ''; const [u,d]=e.split('@'); return u.slice(0,2)+'•••@'+d; }
+function download(name, text, type){
+  const blob=new Blob([text],{type}); const a=el('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---------- kurtarma anahtarı ---------- */
+function genCode(){
+  const b=rand(20); let bits=0,val=0,out='';
+  for(const x of b){ val=(val<<8)|x; bits+=8; while(bits>=5){ out+=B32[(val>>>(bits-5))&31]; bits-=5; } val&=(1<<bits)-1; }
+  return out.match(/.{4}/g).join('-');
+}
+function canon(s){
+  const c=String(s||'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+  return (c.length===32 && [...c].every(ch=>B32.includes(ch))) ? c : null;
+}
+
+/* ---------- şifreleme ----------
+   Kasa rastgele bir veri anahtarıyla (DEK) şifrelenir.
+   DEK iki ayrı kilitle saklanır: ana parola ve kurtarma anahtarı. */
+async function kdf(secret, salt, iter){
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+const importDek = raw => crypto.subtle.importKey('raw', raw, {name:'AES-GCM'}, false, ['encrypt','decrypt']);
+async function encBytes(k, bytes){ const iv=rand(12); const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,bytes); return {iv:toB64(iv),ct:toB64(ct)}; }
+async function decBytes(k, o){ return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(o.iv)},k,fromB64(o.ct))); }
+async function makeWrap(secret, raw, iter){ const salt=rand(16); const k=await kdf(secret,salt,iter); return {salt:toB64(salt), iter, ...(await encBytes(k,raw))}; }
+async function unwrap(secret, w){ const k=await kdf(secret,fromB64(w.salt),w.iter); return decBytes(k,w); }
+
+function validBlob(b){
+  if(!b || typeof b!=='object') return false;
+  if(b.v===2) return !!(b.pw && b.rec && typeof b.iv==='string' && typeof b.data==='string');
+  return typeof b.salt==='string' && typeof b.iv==='string' && typeof b.data==='string';
+}
+function loadBlob(){try{const r=localStorage.getItem(STORE);const b=r?JSON.parse(r):null;return validBlob(b)?b:null;}catch(e){return null;}}
+async function persist(){
+  const {iv,ct} = await encBytes(dekKey, enc.encode(JSON.stringify(vault)));
+  const blob = {app:'arcana', v:2, email:meta.email||'', pw:meta.pw, rec:meta.rec, iv, data:ct, saved:new Date().toISOString()};
+  localStorage.setItem(STORE, JSON.stringify(blob));
+}
+async function openV2(blob, raw){
+  const k = await importDek(raw);
+  const v = JSON.parse(dec.decode(await decBytes(k,{iv:blob.iv, ct:blob.data})));
+  if(!v || !Array.isArray(v.entries)) throw new Error('bozuk');
+  return {dek:raw, dekKey:k, vault:v, meta:{email:blob.email||'', pw:blob.pw, rec:blob.rec}};
+}
+async function openWithPassword(blob, pw){
+  if(blob.v===2) return openV2(blob, await unwrap(pw, blob.pw));
+  // eski biçim (Şifre Kasası / Mühür sürümleri)
+  const k = await kdf(pw, fromB64(blob.salt), blob.iter||ITER);
+  const v = JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(blob.iv)},k,fromB64(blob.data))));
+  if(!v || !Array.isArray(v.entries)) throw new Error('bozuk');
+  return {legacy:true, vault:v};
+}
+async function openWithRecovery(blob, code){
+  const c = canon(code); if(blob.v!==2 || !c) throw new Error('anahtar');
+  return openV2(blob, await unwrap(c, blob.rec));
+}
+async function openAny(blob, secret){
+  try{ return await openWithPassword(blob, secret); }
+  catch(e){ if(blob.v===2 && canon(secret)) return openWithRecovery(blob, secret); throw e; }
+}
+function adopt(r){ dek=r.dek; dekKey=r.dekKey; vault=r.vault; meta=r.meta; }
+// Yeni anahtar yapısı kur (ilk kurulum veya eski kasanın yükseltilmesi)
+async function establish(v, pw, email){
+  const raw = rand(32), code = genCode();
+  meta = {email:email||'', pw:await makeWrap(pw,raw,ITER), rec:await makeWrap(canon(code),raw,REC_ITER)};
+  dek = raw; dekKey = await importDek(raw); vault = v; vault.recoveryKey = code;
+  await persist(); return code;
+}
+async function rotateRecovery(){
+  const code = genCode();
+  meta.rec = await makeWrap(canon(code), dek, REC_ITER); vault.recoveryKey = code;
+  await persist(); return code;
+}
+
+/* ---------- parola gücü ---------- */
+function strength(p){
+  if(!p) return {score:0, label:''};
+  let pool=0;
+  if(/[a-zçğıöşü]/.test(p)) pool+=29;
+  if(/[A-ZÇĞİÖŞÜ]/.test(p)) pool+=29;
+  if(/\d/.test(p)) pool+=10;
+  if(/[^A-Za-z0-9çğıöşüÇĞİÖŞÜ]/.test(p)) pool+=33;
+  let bits = p.length * Math.log2(pool||1);
+  if(/^(.)\1+$/.test(p)) bits = 4;
+  if(/^(123|1234|12345|123456|qwerty|password|parola|sifre|şifre)/i.test(p)) bits = Math.min(bits, 20);
+  if(bits < 40) return {score:1, label:'Zayıf', color:'var(--danger)'};
+  if(bits < 60) return {score:2, label:'Orta', color:'var(--warn)'};
+  if(bits < 80) return {score:3, label:'İyi', color:'var(--good)'};
+  return {score:4, label:'Güçlü', color:'var(--gold)'};
+}
+function meter(input, bar, lbl){
+  const st = strength(input.value);
+  [...bar.children].forEach((b,i)=>b.style.background = i<st.score ? st.color : '');
+  lbl.textContent = st.label || ''; lbl.style.color = st.color || '';
+}
+
+/* ---------- parola üretici ---------- */
+function randInt(n){
+  const max = Math.floor(4294967296 / n) * n; const a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= max);
+  return a[0] % n;
+}
+function generate(){
+  const amb = $('#gAmb').checked;
+  const strip = s => amb ? s.replace(/[lI1O0o]/g,'') : s;
+  const sets = [];
+  if($('#gLow').checked) sets.push(strip('abcdefghijklmnopqrstuvwxyz'));
+  if($('#gUp').checked) sets.push(strip('ABCDEFGHIJKLMNOPQRSTUVWXYZ'));
+  if($('#gNum').checked) sets.push(strip('0123456789'));
+  if($('#gSym').checked) sets.push('!@#$%^&*()-_=+[]{};:,.?');
+  if(!sets.length){ $('#gLow').checked = true; return generate(); }
+  const len = +$('#gLen').value, all = sets.join('');
+  const out = sets.map(s => s[randInt(s.length)]);
+  while(out.length < len) out.push(all[randInt(all.length)]);
+  for(let i=out.length-1;i>0;i--){const j=randInt(i+1);[out[i],out[j]]=[out[j],out[i]];}
+  return out.join('');
+}
+function refreshGen(){ $('#gLenV').textContent = $('#gLen').value; $('#gOut').textContent = generate(); }
+
+/* ---------- pano ---------- */
+let clipT;
+async function copy(text, what, keep){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const t=el('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){} t.remove(); }
+  toast(keep ? what+' kopyalandı' : what+' kopyalandı · 30 sn sonra silinecek');
+  clearTimeout(clipT);
+  if(!keep) clipT = setTimeout(()=>{ navigator.clipboard && navigator.clipboard.writeText('').catch(()=>{}); }, 30000);
+}
+
+/* ---------- otomatik kilit ---------- */
+let idleT;
+function resetIdle(){
+  clearTimeout(idleT);
+  if(!dekKey) return;
+  const m = +(prefs().autoLock ?? 5);
+  if(m > 0) idleT = setTimeout(()=>{ lock(); toast('Hareketsizlik nedeniyle kilitlendi'); }, m*60000);
+}
+['mousemove','keydown','click','touchstart','scroll'].forEach(ev=>document.addEventListener(ev, resetIdle, {passive:true}));
+
+/* ---------- ekranlar ---------- */
+function lock(){
+  if(dek) dek.fill(0);
+  dek=null; dekKey=null; meta=null; vault=null; recovered=null;
+  revealed.clear(); openId=null; issue=null;
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  $('#list').replaceChildren(); $('#search').value=''; $('#keyCode').textContent='';
+  $('#lp').value=''; $('#loginErr').textContent='';
+  clearTimeout(idleT);
+  const b = loadBlob();
+  if(!b){ show('setup'); return; }
+  const m = maskEmail(b.email);
+  $('#loginHint').textContent = m ? m : 'Kasan kilitli.';
+  show('login');
+  if(!matchMedia('(pointer:coarse)').matches) setTimeout(()=>$('#lp').focus(), 50);
+}
+function openVault(){ show('vault'); render(); resetIdle(); }
+
+/* kurtarma anahtarı ekranı */
+function showKey(code, mode){
+  keyMode = mode;
+  $('#keyCode').textContent = code;
+  $('#keyEmail').value = meta.email || '';
+  $('#keyAck').checked = false; $('#keyDone').disabled = true;
+  $('#keySteps').classList.toggle('hidden', mode!=='first');
+  $('#keyTitle').textContent = mode==='new' ? 'Yeni kurtarma anahtarın' : 'Kurtarma anahtarın';
+  $('#keyLead').textContent = mode==='first'
+    ? 'Ana parolanı unutursan kasanı yalnızca bu anahtar açabilir. Kendine e-postayla gönder ve güvenli bir yerde sakla.'
+    : mode==='new' ? 'Eski anahtar artık geçersiz. Yenisini e-postana gönder ve eskisini sil.'
+    : 'Ana parolanı unutursan kasanı bu anahtar açar.';
+  $('#keyDone').textContent = mode==='first' ? 'Kasama geç' : 'Kasaya dön';
+  if(mode==='view'){ $('#keyAck').checked = true; $('#keyDone').disabled = false; }
+  show('keyScreen');
+}
+async function saveEmailFrom(input){
+  const e = input.value.trim();
+  if(!e) return true;
+  if(!EMAIL_RE.test(e)){ toast('Geçerli bir e-posta adresi gir'); input.focus(); return false; }
+  if(e !== meta.email){ meta.email = e; vault.email = e; await persist(); }
+  return true;
+}
+$('#keyAck').addEventListener('change', e=>{ $('#keyDone').disabled = !e.target.checked; });
+$('#keySend').onclick = async()=>{
+  const inp=$('#keyEmail'); const e=inp.value.trim();
+  if(!EMAIL_RE.test(e)){ toast('Önce e-posta adresini yaz'); inp.focus(); return; }
+  if(!(await saveEmailFrom(inp))) return;
+  const code=$('#keyCode').textContent;
+  const date=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  const subject='Arcana kurtarma anahtarın';
+  const body=`Arcana kurtarma anahtarın:\n\n${code}\n\nAna parolanı unutursan:\nArcana'yı aç → "Ana parolamı unuttum" → bu anahtarı gir → yeni bir ana parola belirle.\n\n• Bu e-postayı silme ve kimseyle paylaşma.\n• E-posta hesabını iki adımlı doğrulamayla koru.\n• Yeni bir kurtarma anahtarı oluşturursan bu anahtar geçersiz olur.\n\nOluşturulma: ${date}`;
+  location.href = 'mailto:'+encodeURIComponent(e)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+};
+$('#keyCopy').onclick = ()=>copy($('#keyCode').textContent,'Kurtarma anahtarı',true);
+$('#keyDl').onclick = ()=>{
+  const code=$('#keyCode').textContent;
+  download('arcana-kurtarma-anahtari.txt',
+    `ARCANA — KURTARMA ANAHTARI\n\n${code}\n\nAna parolanı unutursan: Arcana → "Ana parolamı unuttum" → bu anahtarı gir.\nBu dosyayı güvenli bir yerde sakla ve kimseyle paylaşma.\n\nOluşturulma: ${new Date().toLocaleString('tr-TR')}\n`,'text/plain');
+  toast('Kurtarma anahtarı kaydedildi');
+};
+$('#keyDone').onclick = async()=>{
+  if(!$('#keyAck').checked) return;
+  if(!(await saveEmailFrom($('#keyEmail')))) return;
+  $('#keyCode').textContent='';
+  openVault();
+  if(keyMode==='first') toast('Kasan hazır');
+};
+
+/* ilk kurulum */
+$('#sp1').addEventListener('input', ()=>meter($('#sp1'), $('#spMeter'), $('#spLbl')));
+$('#setupForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const em=$('#sEmail').value.trim(), p1=$('#sp1').value, p2=$('#sp2').value, err=$('#setupErr');
+  if(!EMAIL_RE.test(em)) return err.textContent='Geçerli bir e-posta adresi gir.';
+  if(p1.length < 8) return err.textContent='Ana parola en az 8 karakter olmalı.';
+  if(p1 !== p2) return err.textContent='Parolalar aynı değil.';
+  err.textContent=''; $('#setupBtn').disabled=true; $('#setupBtn').textContent='Hazırlanıyor…';
+  try{
+    const code = await establish({entries:[], created:Date.now(), email:em}, p1, em);
+    $('#sp1').value=$('#sp2').value=''; meter($('#sp1'),$('#spMeter'),$('#spLbl'));
+    showKey(code,'first');
+  }catch(ex){ err.textContent='Kaydedilemedi: tarayıcı depolaması kapalı olabilir.'; }
+  finally{ $('#setupBtn').disabled=false; $('#setupBtn').textContent='Devam et'; }
+});
+
+/* giriş */
+let fails = 0;
+$('#loginForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const blob=loadBlob(), btn=$('#loginBtn'), err=$('#loginErr'), pw=$('#lp').value;
+  if(!blob){ show('setup'); return; }
+  btn.disabled=true; btn.textContent='Açılıyor…'; err.textContent='';
+  try{
+    const r = await openWithPassword(blob, pw);
+    fails=0; $('#lp').value='';
+    if(r.legacy){                     // eski kasa: yeni yapıya yükselt ve kurtarma anahtarı ver
+      const code = await establish(r.vault, pw, r.vault.email||'');
+      toast('Kasan Arcana’ya yükseltildi');
+      showKey(code,'first');
+    } else { adopt(r); openVault(); }
+  }catch(ex){
+    fails++;
+    err.textContent='Ana parola yanlış.';
+    await new Promise(res=>setTimeout(res, Math.min(fails,5)*600));
+  }finally{ btn.disabled=false; btn.textContent='Kilidi aç'; }
+});
+
+/* parolamı unuttum */
+$('#forgotBtn').onclick=()=>{
+  const b=loadBlob();
+  $('#recForm1').classList.remove('hidden'); $('#recForm2').classList.add('hidden');
+  $('#recCode').value=''; $('#recErr').textContent=''; $('#rec2Err').textContent='';
+  if(b && b.v!==2){
+    $('#recLead').textContent='Bu kasa eski bir sürümle oluşturulduğu için kurtarma anahtarı yok. Ana parolanla bir kez giriş yaptığında kurtarma anahtarı oluşturulacak.';
+    $('#recBtn').disabled=true;
+  } else {
+    const m=b?maskEmail(b.email):'';
+    $('#recLead').textContent='Kurulumda e-postana'+(m?' ('+m+')':'')+' gönderilen kurtarma anahtarını gir.';
+    $('#recBtn').disabled=false;
+  }
+  show('recover');
+};
+$('#recBack').onclick=()=>{ recovered=null; lock(); };
+$('#recForm1').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const err=$('#recErr'), btn=$('#recBtn');
+  if(!canon($('#recCode').value)){ err.textContent='Anahtar 32 karakter olmalı (tireler hariç).'; return; }
+  btn.disabled=true; btn.textContent='Doğrulanıyor…'; err.textContent='';
+  try{
+    recovered = await openWithRecovery(loadBlob(), $('#recCode').value);
+    $('#recCode').value='';
+    $('#recForm1').classList.add('hidden'); $('#recForm2').classList.remove('hidden');
+  }catch(ex){ err.textContent='Bu kurtarma anahtarı bu kasayı açmıyor.'; }
+  finally{ btn.disabled=false; btn.textContent='Anahtarı doğrula'; }
+});
+$('#rp1').addEventListener('input', ()=>meter($('#rp1'),$('#rpMeter'),$('#rpLbl')));
+$('#recForm2').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const p1=$('#rp1').value, p2=$('#rp2').value, err=$('#rec2Err');
+  if(!recovered) return lock();
+  if(p1.length<8) return err.textContent='Ana parola en az 8 karakter olmalı.';
+  if(p1!==p2) return err.textContent='Parolalar aynı değil.';
+  adopt(recovered); recovered=null;
+  meta.pw = await makeWrap(p1, dek, ITER);
+  await persist();
+  $('#rp1').value=$('#rp2').value='';
+  openVault(); toast('Yeni ana parolan kaydedildi');
+});
+
+/* ---------- liste ---------- */
+function siteUrl(u){
+  if(!u) return null; u=u.trim();
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(u)) u='https://'+u;
+  try{const x=new URL(u); return (x.protocol==='https:'||x.protocol==='http:')?x.href:null;}catch(e){return null;}
+}
+function render(){
+  if(!vault) return;
+  const es = vault.entries;
+  const counts = {}; es.forEach(e=>{ if(e.password) counts[e.password]=(counts[e.password]||0)+1; });
+  const isWeak = e => e.password && strength(e.password).score<=1;
+  const isReused = e => e.password && counts[e.password]>1;
+  const weak = es.filter(isWeak).length, reused = es.filter(isReused).length;
+  if(issue==='weak' && !weak) issue=null;
+  if(issue==='reused' && !reused) issue=null;
+
+  const sm=$('#summary'); sm.replaceChildren();
+  const tot=el('span'); tot.append(el('span','total',String(es.length)), document.createTextNode(' hesap')); sm.append(tot);
+  const ib=(n,txt,color,key)=>{
+    if(!n) return;
+    const b=el('button',issue===key?'on':''); const d=el('span','dot'); d.style.background=color;
+    b.append(d, el('b',null,String(n)), document.createTextNode(' '+txt));
+    b.onclick=()=>{issue = issue===key?null:key; render();}; sm.append(b);
+  };
+  ib(weak,'zayıf parola','var(--danger)','weak');
+  ib(reused,'tekrar kullanılan','var(--warn)','reused');
+
+  if(activeCat!=='Tümü' && !es.some(e=>e.category===activeCat)) activeCat='Tümü';
+  const tabs=$('#tabs'); tabs.replaceChildren();
+  ['Tümü',...CATS].forEach(c=>{
+    const n = c==='Tümü'?es.length:es.filter(e=>e.category===c).length;
+    if(c!=='Tümü' && !n) return;
+    const b=el('button','tab'+(activeCat===c?' on':''),c); b.append(el('sup',null,String(n)));
+    b.onclick=()=>{activeCat=c;render();}; tabs.append(b);
+  });
+  tabs.classList.toggle('hidden', !es.length);
+  sm.classList.toggle('hidden', !es.length);
+
+  const q=$('#search').value.trim().toLocaleLowerCase('tr');
+  const shown = es.filter(e=>(activeCat==='Tümü'||e.category===activeCat) &&
+      (!issue || (issue==='weak'?isWeak(e):isReused(e))) &&
+      (!q || [e.title,e.username,e.url,e.note,e.category].join(' ').toLocaleLowerCase('tr').includes(q)))
+    .sort((a,b)=>a.title.localeCompare(b.title,'tr'));
+
+  const list=$('#list'); list.replaceChildren();
+  if(!shown.length){
+    const em=el('div','empty');
+    if(!es.length){
+      const c=el('div','emblem'); c.append(sigil()); em.append(c, el('h3',null,'Sandığın henüz boş'),
+        el('div',null,'İlk hesabını eklemek için “Yeni kayıt”a dokun.'));
+    } else em.append(el('div',null,'Aramana uyan kayıt yok.'));
+    list.append(em); return;
+  }
+  const panel=el('div','list');
+  for(const e of shown){
+    const item=el('div','item'+(openId===e.id?' open':''));
+    const head=el('div','ihead'); head.setAttribute('role','button'); head.tabIndex=0;
+    const mono=el('div','mono',(e.title.trim()[0]||'?').toLocaleUpperCase('tr'));
+    const meta_=el('div','meta'); meta_.append(el('div','ititle',e.title), el('div','isub',e.username || e.category));
+    head.append(mono, meta_);
+    if(isWeak(e)||isReused(e)){ const f=el('span','flag'); f.style.background=isWeak(e)?'var(--danger)':'var(--warn)'; f.title=isWeak(e)?'Zayıf parola':'Tekrar kullanılan parola'; head.append(f); }
+    if(e.password){
+      const cp=el('button','mini'); cp.type='button'; cp.title='Parolayı kopyala'; cp.setAttribute('aria-label','Parolayı kopyala'); cp.append(icon('copy'));
+      cp.onclick=ev=>{ev.stopPropagation(); copy(e.password,'Parola');}; head.append(cp);
+    }
+    const ch=el('span','chev'); ch.append(icon('chev')); head.append(ch);
+    const toggle=()=>{ openId = openId===e.id ? null : e.id; render(); };
+    head.onclick=toggle; head.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();} };
+    item.append(head);
+
+    if(openId===e.id){
+      const d=el('div','detail');
+      const row=(k,v,cls,btns)=>{const r=el('div','drow'); r.append(el('span','dk',k), el('span','dv '+(cls||''),v)); (btns||[]).forEach(b=>r.append(b)); d.append(r);};
+      const mini=(ic,label,fn)=>{const b=el('button','mini');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.append(icon(ic));b.onclick=fn;return b;};
+      row('Kategori', e.category, 'notetxt', []);
+      if(e.url){ const h=siteUrl(e.url); row('Adres', e.url, '', h?[mini('ext','Siteyi aç',()=>window.open(h,'_blank','noopener,noreferrer'))]:[]); }
+      if(e.username) row('Kullanıcı', e.username, '', [mini('copy','Kullanıcı adını kopyala',()=>copy(e.username,'Kullanıcı adı'))]);
+      if(e.password){
+        const vis=revealed.has(e.id);
+        row('Parola', vis?e.password:'•'.repeat(Math.min(e.password.length,12)), 'pw', [
+          mini(vis?'eyeoff':'eye', vis?'Gizle':'Göster', ()=>{vis?revealed.delete(e.id):revealed.add(e.id);render();}),
+          mini('copy','Parolayı kopyala',()=>copy(e.password,'Parola'))]);
+        if(isWeak(e)){const w=el('div','warnline');w.style.color='var(--danger)';w.textContent='Bu parola zayıf; daha uzun ve karışık bir parola önerilir.';d.append(w);}
+        if(isReused(e)){const w=el('div','warnline');w.style.color='var(--warn)';w.textContent='Bu parola başka bir hesapta da kullanılıyor.';d.append(w);}
+      }
+      if(e.note){ const r=el('div','drow'); r.append(el('span','dk','Not'), el('span','notetxt',e.note)); d.append(r); }
+      const acts=el('div','dactions');
+      const ed=el('button','btn sm'); ed.type='button'; ed.append(icon('edit'), document.createTextNode('Düzenle')); ed.onclick=()=>openEntry(e);
+      const del=el('button','btn sm danger'); del.type='button'; del.append(icon('trash'), document.createTextNode('Sil'));
+      del.onclick=async()=>{
+        if(!confirm('“'+e.title+'” kaydı silinsin mi? Bu geri alınamaz.')) return;
+        vault.entries=vault.entries.filter(x=>x.id!==e.id); openId=null; await persist(); render(); toast('Kayıt silindi');
+      };
+      acts.append(ed, del); d.append(acts);
+      item.append(d);
+    }
+    panel.append(item);
+  }
+  list.append(panel);
+}
+$('#search').addEventListener('input', render);
+
+/* ---------- kayıt penceresi ---------- */
+CATS.forEach(c=>{const o=el('option',null,c);o.value=c;$('#fCat').append(o);});
+function setShow(on){ $('#fPass').type=on?'text':'password'; $('#fShow').replaceChildren(icon(on?'eyeoff':'eye')); }
+function openEntry(e){
+  editingId = e ? e.id : null;
+  $('#entryTitle').textContent = e ? 'Kaydı düzenle' : 'Yeni kayıt';
+  $('#fTitle').value = e?e.title:''; $('#fCat').value = e?e.category:(activeCat!=='Tümü'?activeCat:'Sosyal medya');
+  $('#fUrl').value = e?e.url||'':''; $('#fUser').value = e?e.username||'':'';
+  $('#fPass').value = e?e.password||'':''; $('#fNote').value = e?e.note||'':'';
+  setShow(false); meter($('#fPass'),$('#fMeter'),$('#fLbl'));
+  $('#entryDlg').showModal();
+  if(!matchMedia('(pointer:coarse)').matches) $('#fTitle').focus();
+}
+$('#fPass').addEventListener('input',()=>meter($('#fPass'),$('#fMeter'),$('#fLbl')));
+$('#fShow').onclick=()=>setShow($('#fPass').type==='password');
+$('#fGen').onclick=()=>openGen($('#fPass'));
+$('#entryForm').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  const data={title:$('#fTitle').value.trim(),category:$('#fCat').value,url:$('#fUrl').value.trim(),
+    username:$('#fUser').value.trim(),password:$('#fPass').value,note:$('#fNote').value.trim(),updatedAt:Date.now()};
+  if(!data.title) return;
+  if(editingId){ const i=vault.entries.findIndex(x=>x.id===editingId); if(i>-1) vault.entries[i]={...vault.entries[i],...data}; openId=editingId; }
+  else { const id=uid(); vault.entries.push({id,createdAt:Date.now(),...data}); openId=id; }
+  await persist(); $('#entryDlg').close(); render(); toast('Kaydedildi');
+});
+$('#addBtn').onclick=()=>openEntry(null);
+$('#fab').onclick=()=>openEntry(null);
+
+/* ---------- üretici ---------- */
+function openGen(target){
+  genTarget = target||null;
+  $('#gUse').classList.toggle('hidden', !genTarget);
+  $('#gClose').classList.toggle('hidden', !!genTarget);
+  refreshGen(); $('#genDlg').showModal();
+}
+['#gLen','#gLow','#gUp','#gNum','#gSym','#gAmb'].forEach(s=>$(s).addEventListener('input',refreshGen));
+$('#gNew').onclick=refreshGen;
+$('#gCopy').onclick=()=>copy($('#gOut').textContent,'Parola');
+$('#gUse').onclick=()=>{ if(genTarget){genTarget.value=$('#gOut').textContent;genTarget.dispatchEvent(new Event('input'));} $('#genDlg').close(); };
+$('#genBtn').onclick=()=>openGen(null);
+
+/* ---------- ayarlar ---------- */
+$('#setBtn').onclick=()=>{
+  $('#autoLock').value=String(prefs().autoLock ?? 5); $('#cpErr').textContent='';
+  $('#setEmail').value = meta.email || '';
+  $('#setDlg').showModal();
+};
+$('#lockBtn').onclick=lock;
+$('#autoLock').onchange=e=>{ setPref('autoLock', +e.target.value); resetIdle(); toast('Kaydedildi'); };
+$('#saveEmail').onclick=async()=>{
+  const inp=$('#setEmail'); if(!EMAIL_RE.test(inp.value.trim())){ toast('Geçerli bir e-posta adresi gir'); return; }
+  await saveEmailFrom(inp); toast('E-posta kaydedildi');
+};
+$('#showKeyBtn').onclick=async()=>{
+  const inp=$('#setEmail'); if(inp.value.trim() && !(await saveEmailFrom(inp))) return;
+  $('#setDlg').close();
+  if(!vault.recoveryKey){ showKey(await rotateRecovery(),'new'); return; }
+  showKey(vault.recoveryKey,'view');
+};
+$('#newKeyBtn').onclick=async()=>{
+  if(!confirm('Yeni bir kurtarma anahtarı oluşturulacak ve eskisi geçersiz olacak. Devam edilsin mi?')) return;
+  $('#setDlg').close();
+  showKey(await rotateRecovery(),'new');
+};
+
+$('#exportBtn').onclick=async()=>{
+  await persist();
+  const name='arcana-yedek-'+new Date().toISOString().slice(0,10)+'.json';
+  const text=localStorage.getItem(STORE);
+  try{
+    const file=new File([text],name,{type:'application/json'});
+    if(matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Arcana yedeği'});
+      toast('Şifreli yedek paylaşıldı'); return;
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  download(name, text, 'application/json');
+  toast('Şifreli yedek indirildi');
+};
+function pickBackup(mode){ importMode=mode; $('#fileIn').value=''; $('#fileIn').click(); }
+$('#importBtn').onclick=()=>pickBackup('merge');
+$('#setupRestore').onclick=()=>pickBackup('restore');
+$('#fileIn').addEventListener('change', async ()=>{
+  const f=$('#fileIn').files[0]; if(!f) return;
+  try{ const b=JSON.parse(await f.text()); if(!validBlob(b)) throw 0; pendingImport=b; }
+  catch(e){ toast('Bu dosya geçerli bir yedek değil'); return; }
+  $('#impPw').value=''; $('#impErr').textContent='';
+  $('#impInfo').textContent = importMode==='restore'
+    ? 'Yedeğin ana parolasını ya da kurtarma anahtarını gir.'
+    : 'Yedeğin ana parolasını ya da kurtarma anahtarını gir. Kayıtlar mevcut kasanla birleştirilecek.';
+  $('#impDlg').showModal();
+});
+$('#impForm').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  $('#impErr').textContent='';
+  const secret=$('#impPw').value;
+  let r;
+  try{ r = await openAny(pendingImport, secret); }
+  catch(e){ $('#impErr').textContent='Parola/anahtar yanlış veya yedek bozuk.'; return; }
+  $('#impDlg').close();
+  if(importMode==='restore'){
+    if(r.legacy){ const code=await establish(r.vault, secret, r.vault.email||''); toast('Yedek geri yüklendi'); showKey(code,'first'); }
+    else { adopt(r); await persist(); openVault(); toast('Yedek geri yüklendi'); }
+    return;
+  }
+  let added=0, updated=0;
+  for(const e of r.vault.entries){
+    if(!e || !e.id || !e.title) continue;
+    const i=vault.entries.findIndex(x=>x.id===e.id);
+    if(i<0){ vault.entries.push(e); added++; }
+    else if((e.updatedAt||0) > (vault.entries[i].updatedAt||0)){ vault.entries[i]=e; updated++; }
+  }
+  if(r.dek) r.dek.fill(0);
+  await persist(); render(); $('#setDlg').close();
+  toast(added+' kayıt eklendi, '+updated+' güncellendi');
+});
+
+$('#cpForm').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  const err=$('#cpErr'), o=$('#cpOld').value, n=$('#cpNew').value, n2=$('#cpNew2').value;
+  if(n.length<8) return err.textContent='Yeni ana parola en az 8 karakter olmalı.';
+  if(n!==n2) return err.textContent='Yeni parolalar aynı değil.';
+  err.textContent='';
+  try{ await unwrap(o, meta.pw); }catch(e){ err.textContent='Mevcut ana parola yanlış.'; return; }
+  meta.pw = await makeWrap(n, dek, ITER); await persist();
+  $('#cpOld').value=$('#cpNew').value=$('#cpNew2').value='';
+  toast('Ana parola değiştirildi');
+});
+
+$('#wipeBtn').onclick=()=>{
+  const ans=prompt('Tüm kayıtlar kalıcı olarak silinecek. Onaylamak için SİL yaz:');
+  if(ans && ans.trim().toLocaleUpperCase('tr')==='SİL'){ localStorage.removeItem(STORE); lock(); toast('Kasa silindi'); }
+};
+
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+
+/* ---------- başlat ---------- */
+(function init(){
+  if(!window.crypto || !crypto.subtle){
+    $('#fatalMsg').textContent='Bu tarayıcı güvenli şifrelemeyi desteklemiyor. Güncel Chrome, Edge, Safari veya Firefox ile aç.';
+    return show('fatal');
+  }
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }
+  catch(e){
+    $('#fatalMsg').textContent='Tarayıcı depolaması kapalı (gizli pencere olabilir). Normal bir pencerede aç.';
+    return show('fatal');
+  }
+  lock();
+
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let deferred=null;
+  const bar=$('#installBar');
+  if(!standalone && !prefs().hideInstall && location.protocol==='https:'){
+    if(ios){
+      $('#installTxt').textContent='Uygulama gibi kullanmak için Safari’de Paylaş → “Ana Ekrana Ekle”.';
+      $('#installBtn').classList.add('hidden'); bar.classList.remove('hidden');
+    }
+    window.addEventListener('beforeinstallprompt', e=>{
+      e.preventDefault(); deferred=e;
+      $('#installTxt').textContent='Arcana’yı uygulama olarak yükleyebilirsin.';
+      bar.classList.remove('hidden');
+    });
+  }
+  $('#installBtn').onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; bar.classList.add('hidden'); };
+  $('#installX').onclick=()=>{ setPref('hideInstall',true); bar.classList.add('hidden'); };
+  window.addEventListener('appinstalled',()=>bar.classList.add('hidden'));
+})();
+</script>
+</body>
+</html>

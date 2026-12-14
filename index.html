@@ -43,8 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-svg.sigil{fill:none;stroke:currentColor;stroke-width:1.1}
-svg.sigil .star{fill:currentColor;stroke:none}
+svg.sigil{overflow:visible}
 
 /* ---- kart (tarot) ekranları ---- */
 .screen.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 18px 28px}
@@ -54,8 +53,8 @@ svg.sigil .star{fill:currentColor;stroke:none}
 .card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,176,106,.14);border-radius:17px;pointer-events:none}
 .card .corner{position:absolute;color:var(--gold);font-size:11px;opacity:.7;line-height:1}
 .corner.tl{top:15px;left:17px}.corner.tr{top:15px;right:17px}.corner.bl{bottom:15px;left:17px}.corner.br{bottom:15px;right:17px}
-.emblem{width:84px;height:84px;margin:0 auto 18px;color:var(--gold)}
-.emblem svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgba(212,176,106,.25))}
+.emblem{width:96px;height:96px;margin:0 auto 18px;color:var(--gold)}
+.emblem svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(212,176,106,.22))}
 .wordmark{font:500 30px/1 var(--serif);letter-spacing:.42em;margin:0 0 0 .42em;text-transform:uppercase;color:var(--gold2)}
 .tagline{font:italic 400 17px/1.4 var(--serif);color:var(--muted);margin:12px 0 0}
 .orn{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;margin:22px 0 4px;opacity:.85}
@@ -111,7 +110,7 @@ textarea{resize:vertical;min-height:80px}
 header{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top);background:rgba(11,10,24,.8);backdrop-filter:saturate(150%) blur(16px);-webkit-backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid var(--line)}
 .bar{max-width:760px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--gold)}
-.brand svg.sigil{width:34px;height:34px}
+.brand svg.sigil{width:30px;height:34px}
 .brand h1{font:500 20px/1 var(--serif);letter-spacing:.38em;text-transform:uppercase;margin:0;color:var(--gold2);white-space:nowrap}
 .tools{display:flex;gap:2px;align-items:center}
 .ib{width:40px;height:40px;border-radius:50%;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;transition:.15s}
@@ -233,14 +232,21 @@ input[type=range]{padding:0;border:none;background:none;accent-color:var(--gold)
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="sigil" viewBox="0 0 48 48">
-    <circle cx="24" cy="24" r="22.5"/>
-    <circle cx="24" cy="24" r="19.5" stroke-opacity=".45"/>
-    <polygon class="star" points="24.00,8.00 25.61,20.12 31.07,16.93 27.88,22.39 40.00,24.00 27.88,25.61 31.07,31.07 25.61,27.88 24.00,40.00 22.39,27.88 16.93,31.07 20.12,25.61 8.00,24.00 20.12,22.39 16.93,16.93 22.39,20.12"/>
-    <circle cx="24" cy="24" r="2.2" fill="#0b0a18" stroke="none"/>
-    <circle cx="24" cy="2.6" r=".9" class="star"/><circle cx="24" cy="45.4" r=".9" class="star"/>
-    <circle cx="2.6" cy="24" r=".9" class="star"/><circle cx="45.4" cy="24" r=".9" class="star"/>
-  </symbol>
+  <defs><linearGradient id="sgold" gradientUnits="userSpaceOnUse" x1="250" y1="160" x2="800" y2="860"><stop offset="0" stop-color="#fbeec7"/><stop offset=".3" stop-color="#dcba78"/><stop offset=".55" stop-color="#a87f3d"/><stop offset=".78" stop-color="#ead092"/><stop offset="1" stop-color="#b8904b"/></linearGradient>
+<radialGradient id="sdoor" gradientUnits="userSpaceOnUse" cx="512" cy="470" r="330"><stop offset="0" stop-color="#2b2462"/><stop offset="1" stop-color="#0d0b26"/></radialGradient></defs>
+  <symbol id="sigil" viewBox="196 150 632 720">
+<g transform="translate(0 -28)">
+<path d="M292 846 V470 Q292 290 512 196 Q732 290 732 470 V846 Z" fill="url(#sdoor)"/>
+<path d="M292 846 V470 Q292 290 512 196 Q732 290 732 470 V846" fill="none" stroke="url(#sgold)" stroke-width="24" stroke-linejoin="round"/>
+<path d="M334 846 V480 Q334 330 512 252 Q690 330 690 480 V846" fill="none" stroke="url(#sgold)" stroke-width="6" opacity=".5"/>
+<g opacity="0.35"><polygon points="512,488 618.1,381.9 512.0,464.0" fill="#f6e3ae"/><polygon points="512,488 618.1,381.9 536.0,488.0" fill="#a77e3d"/><polygon points="512,488 618.1,594.1 536.0,488.0" fill="#f6e3ae"/><polygon points="512,488 618.1,594.1 512.0,512.0" fill="#a77e3d"/><polygon points="512,488 405.9,594.1 512.0,512.0" fill="#f6e3ae"/><polygon points="512,488 405.9,594.1 488.0,488.0" fill="#a77e3d"/><polygon points="512,488 405.9,381.9 488.0,488.0" fill="#f6e3ae"/><polygon points="512,488 405.9,381.9 512.0,464.0" fill="#a77e3d"/></g>
+<g opacity="1"><polygon points="512,488 512.0,216.0 479.5,455.5" fill="#f6e3ae"/><polygon points="512,488 512.0,216.0 544.5,455.5" fill="#a77e3d"/><polygon points="512,488 652.0,488.0 544.5,455.5" fill="#f6e3ae"/><polygon points="512,488 652.0,488.0 544.5,520.5" fill="#a77e3d"/><polygon points="512,488 512.0,760.0 544.5,520.5" fill="#f6e3ae"/><polygon points="512,488 512.0,760.0 479.5,520.5" fill="#a77e3d"/><polygon points="512,488 372.0,488.0 479.5,520.5" fill="#f6e3ae"/><polygon points="512,488 372.0,488.0 479.5,455.5" fill="#a77e3d"/></g>
+<circle cx="512" cy="488" r="64" fill="#08071a"/>
+<circle cx="512" cy="488" r="64" fill="none" stroke="url(#sgold)" stroke-width="7"/>
+<circle cx="512" cy="472.64" r="20.48" fill="#f6e3ae"/><path d="M502.784,484.928 L495.616,519.744 L528.384,519.744 L521.216,484.928Z" fill="#f6e3ae"/>
+<line x1="226" y1="846" x2="798" y2="846" stroke="url(#sgold)" stroke-width="20" stroke-linecap="round"/>
+<line x1="300" y1="884" x2="724" y2="884" stroke="url(#sgold)" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+</g></symbol>
   <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M15 8l2 2"/></symbol>
   <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
